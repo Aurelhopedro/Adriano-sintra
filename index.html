@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Viewport otimizado: cobre área toda, sem zoom automático -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#D4A853" />
+    <meta name="description" content="Um presente especial para a Gabriela pela sua defesa de monografia — memórias, música e amor." />
+
+    <!-- PWA Android (Chrome) -->
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- PWA iOS (Safari) -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Gabriela" />
+
+    <!-- Ícone para iOS (add to home screen) -->
+    <link rel="apple-touch-icon" href="assets/foto do aplicativo.png" />
+
+    <!-- Evita detecção automática de números de telefone -->
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Cor da barra de status (modo escuro) -->
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0F" />
+
+    <!--
+      Manifest adaptativo:
+      - Extensão Chrome  → usa manifest.json  (Chrome Extension Manifest V3)
+      - Browser/telemóvel → usa manifest.webmanifest (PWA)
+    -->
+    <script>
+      (function () {
+        var isExtension = location.protocol === 'chrome-extension:';
+        var link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = isExtension ? './manifest.json' : './manifest.webmanifest';
+        document.head.appendChild(link);
+      })();
+    </script>
+
+    <title>Gabriela Marques — Memórias Eternas</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

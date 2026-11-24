@@ -1,0 +1,28 @@
+{
+  "name": "Gabriela Marques",
+  "short_name": "Gabriela",
+  "description": "Um presente especial para a Gabriela — memórias, música e amor.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0A0A0F",
+  "theme_color": "#D4A853",
+  "orientation": "portrait",
+  "lang": "pt",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "assets/foto do aplicativo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/foto do aplicativo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["entertainment", "lifestyle"],
+  "prefer_related_applications": false
+}
