@@ -15,6 +15,9 @@ const galleryItems = [
   { src: '/assets/gallery-6.jpg', title: 'Noites Estreladas', desc: 'Sob o mesmo céu, sempre unidos' },
 ];
 
+// Bloqueia clique direito e drag nas imagens
+const blockDownload = (e: React.MouseEvent | React.DragEvent) => e.preventDefault();
+
 export default function MemoryGallery() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -66,9 +69,10 @@ export default function MemoryGallery() {
               <img
                 src={item.src}
                 alt={item.title}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                className="gallery-clickable w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                onContextMenu={blockDownload}
+                onDragStart={blockDownload}
               />
-              {/* Overlay ao passar o rato */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex flex-col justify-end p-4">
                 <h3 className="font-body font-medium text-[#F5F0E8] text-sm md:text-base">
                   {item.title}
@@ -87,7 +91,9 @@ export default function MemoryGallery() {
             <img
               src="/assets/video-thumbnail.jpg"
               alt="Vídeo Especial"
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className="gallery-clickable w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              onContextMenu={blockDownload}
+              onDragStart={blockDownload}
             />
             <div className="absolute inset-0 flex items-center justify-center bg-[#0A0A0F]/30 group-hover:bg-[#0A0A0F]/20 transition-colors">
               <div
@@ -113,8 +119,10 @@ export default function MemoryGallery() {
           <img
             src={selectedImage}
             alt="Galeria"
-            className="max-w-[90vw] max-h-[85vh] object-contain rounded-lg"
+            className="gallery-clickable max-w-[90vw] max-h-[85vh] object-contain rounded-lg"
             onClick={(e) => e.stopPropagation()}
+            onContextMenu={blockDownload}
+            onDragStart={blockDownload}
           />
         </div>
       )}
