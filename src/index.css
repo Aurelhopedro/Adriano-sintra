@@ -1,8 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
 
 @tailwind base;
-@tailwind components;
-@tailwind utilities;
+@tailwind components;@tailwind utilities;
 
 @layer base {
   :root {
@@ -38,24 +37,20 @@
     --soft-white: #E8E2D8;
     --muted-text: #8A8498;
 
-    /* Safe area para Android com notch / barra de navegação */
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
     --safe-left: env(safe-area-inset-left, 0px);
     --safe-right: env(safe-area-inset-right, 0px);
   }
 
-  /* Reset base para mobile */
   *, *::before, *::after {
     box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent; /* Remove highlight azul no toque Android */
+    -webkit-tap-highlight-color: transparent;
   }
 
   html {
     scroll-behavior: smooth;
-    /* Ocupa 100% da viewport real no Android (considera barra de navegação) */
     height: 100%;
-    /* Previne bounce/overscroll no Android Chrome */
     overscroll-behavior: none;
   }
 
@@ -64,22 +59,33 @@
     background-color: var(--deep-night);
     color: var(--warm-white);
     overflow-x: hidden;
-    /* Ocupa a altura completa da tela, incluindo safe areas */
     min-height: 100%;
-    min-height: 100dvh; /* Dynamic viewport height — corrige barra de endereços no Android Chrome */
-    /* Padding para não sobrepor conteúdo na barra de navegação Android */
+    min-height: 100dvh;
     padding-top: var(--safe-top);
     padding-bottom: var(--safe-bottom);
     padding-left: var(--safe-left);
     padding-right: var(--safe-right);
-    /* Melhora renderização de texto em Android */
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    /* Previne seleção acidental de texto em mobile */
     -webkit-user-select: none;
     user-select: none;
-    /* Desativa overscroll bounce */
     overscroll-behavior: none;
+  }
+
+  /* Bloquear clique direito e drag em imagens e áudio */
+  img {
+    -webkit-user-drag: none;
+    user-drag: none;
+    pointer-events: none;
+  }
+
+  /* Imagens na galeria precisam de pointer-events para o clique — sobrepor por classe */
+  img.gallery-clickable {
+    pointer-events: auto;
+  }
+
+  audio {
+    pointer-events: none;
   }
 
   /* Permitir seleção em elementos de texto específicos */
@@ -138,7 +144,6 @@
   .rose-glow {
     box-shadow: 0 0 60px rgba(232, 180, 180, 0.2);
   }
-  /* Utilitário para altura dinâmica — compatível com Android Chrome */
   .h-screen-safe {
     height: 100dvh;
   }
@@ -147,7 +152,7 @@
   }
 }
 
-/* Custom scrollbar (apenas desktop, Android usa scroll nativo) */
+/* Custom scrollbar */
 @media (pointer: fine) {
   ::-webkit-scrollbar {
     width: 8px;
@@ -164,65 +169,32 @@
   }
 }
 
-/* Particle animation */
 @keyframes float {
-  0%, 100% {
-    transform: translateY(0px) translateX(0px);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-100vh) translateX(50px);
-    opacity: 0;
-  }
+  0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
 }
 
 @keyframes pulse-glow {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  50% {
-    transform: scale(1.15);
-    opacity: 1;
-  }
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
 }
 
 @keyframes twinkle {
-  0%, 100% {
-    opacity: 0.3;
-  }
-  50% {
-    opacity: 1;
-  }
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
 }
 
 @keyframes gentle-pulse {
-  0%, 100% {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 1;
-  }
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
 }
 
 @keyframes shoot {
-  0% {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2);
-    opacity: 0;
-  }
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2); opacity: 0; }
 }
 
 .shooting-star-btn {
@@ -245,159 +217,64 @@
 }
 
 @keyframes wish-fade {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-40px);
-    opacity: 0;
-  }
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(-40px); opacity: 0; }
 }
 
 @keyframes constellation-draw {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 0.65;
-  }
+  from { opacity: 0; }
+  to { opacity: 0.65; }
 }
 
-/* ============================================================
-   Transições cinematográficas das fotos — "Não Toca na Beca"
-   Várias variações que alternam entre si, foto a foto
-   ============================================================ */
-
 @keyframes photo-zoom-in {
-  0% {
-    opacity: 0;
-    transform: scale(1.12);
-    filter: blur(10px);
-  }
-  12% {
-    opacity: 1;
-    filter: blur(0);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1.28);
-    filter: blur(0);
-  }
+  0% { opacity: 0; transform: scale(1.12); filter: blur(10px); }
+  12% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: scale(1.28); filter: blur(0); }
 }
 
 @keyframes photo-zoom-out {
-  0% {
-    opacity: 0;
-    transform: scale(1.35);
-    filter: blur(6px);
-  }
-  12% {
-    opacity: 1;
-    filter: blur(0);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1.05);
-    filter: blur(0);
-  }
+  0% { opacity: 0; transform: scale(1.35); filter: blur(6px); }
+  12% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: scale(1.05); filter: blur(0); }
 }
 
 @keyframes photo-slide-left {
-  0% {
-    opacity: 0;
-    transform: translateX(5%) scale(1.05);
-  }
-  15% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(-3%) scale(1.14);
-  }
+  0% { opacity: 0; transform: translateX(5%) scale(1.05); }
+  15% { opacity: 1; }
+  100% { opacity: 1; transform: translateX(-3%) scale(1.14); }
 }
 
 @keyframes photo-slide-right {
-  0% {
-    opacity: 0;
-    transform: translateX(-5%) scale(1.05);
-  }
-  15% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(3%) scale(1.14);
-  }
+  0% { opacity: 0; transform: translateX(-5%) scale(1.05); }
+  15% { opacity: 1; }
+  100% { opacity: 1; transform: translateX(3%) scale(1.14); }
 }
 
 @keyframes photo-rotate-fade {
-  0% {
-    opacity: 0;
-    transform: scale(1.15) rotate(-2deg);
-    filter: blur(8px);
-  }
-  15% {
-    opacity: 1;
-    filter: blur(0);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1.22) rotate(0.6deg);
-    filter: blur(0);
-  }
+  0% { opacity: 0; transform: scale(1.15) rotate(-2deg); filter: blur(8px); }
+  15% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: scale(1.22) rotate(0.6deg); filter: blur(0); }
 }
 
 @keyframes photo-blur-drift {
-  0% {
-    opacity: 0;
-    transform: translateY(4%) scale(1.1);
-    filter: blur(12px);
-  }
-  18% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(-3%) scale(1.18);
-    filter: blur(0);
-  }
+  0% { opacity: 0; transform: translateY(4%) scale(1.1); filter: blur(12px); }
+  18% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(-3%) scale(1.18); filter: blur(0); }
 }
 
-/* Brilho dourado que atravessa a foto no início da transição */
 @keyframes photo-shine {
-  0% {
-    transform: translateX(-120%) skewX(-20deg);
-    opacity: 0;
-  }
-  8% {
-    opacity: 0.5;
-  }
-  25% {
-    transform: translateX(220%) skewX(-20deg);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(220%) skewX(-20deg);
-    opacity: 0;
-  }
+  0% { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
+  8% { opacity: 0.5; }
+  25% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+  100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
 }
 
-/* Otimizações específicas para Android */
 @media screen and (max-width: 480px) {
-  html {
-    font-size: 15px; /* Tamanho base ligeiramente menor em ecrãs pequenos */
-  }
+  html { font-size: 15px; }
 }
 
 @media screen and (min-width: 481px) and (max-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+  html { font-size: 16px; }
 }
