@@ -7,29 +7,12 @@ import { Play, X } from 'lucide-react';
 gsap.registerPlugin(ScrollTrigger);
 
 const galleryItems = [
-  { src: '/assets/galeria/Gsstúdioangola-4.jpg', title: 'Momentos Dourados', desc: 'O teu sorriso ilumina o meu mundo' },
-  { src: '/assets/galeria/Gsstúdioangola-5.jpg', title: 'Surpresas Especiais', desc: 'Cada presente tem um pedaço do meu coração' },
-  { src: '/assets/galeria/Gsstúdioangola-13.jpg', title: 'Sonhos ao Pôr do Sol', desc: 'A caminhar juntos para o sempre' },
-  { src: '/assets/galeria/Gsstúdioangola-16.jpg', title: 'Amor em Flor', desc: 'Como as flores, o meu amor por ti cresce' },
-  { src: '/assets/galeria/Gsstúdioangola-18.jpg', title: 'Noites à Luz das Velas', desc: 'Momentos íntimos só para nós' },
-  { src: '/assets/galeria/Gsstúdioangola-22.jpg', title: 'Noites Estreladas', desc: 'Sob o mesmo céu, sempre unidos' },
-  { src: '/assets/galeria/Gsstúdioangola-26.jpg', title: 'Cumplicidade', desc: 'Dois corações, uma só alma' },
-  { src: '/assets/galeria/Gsstúdioangola-30.jpg', title: 'Instantes Únicos', desc: 'Cada segundo contigo é especial' },
-  { src: '/assets/galeria/Gsstúdioangola-31.jpg', title: 'Sorrisos Eternos', desc: 'O teu riso é a minha música favorita' },
-  { src: '/assets/galeria/Gsstúdioangola-34.jpg', title: 'Luz dos Meus Olhos', desc: 'Iluminas tudo à tua volta' },
-  { src: '/assets/galeria/Gsstúdioangola-38.jpg', title: 'Memórias Preciosas', desc: 'Guardadas para sempre no meu coração' },
-  { src: '/assets/galeria/Gsstúdioangola-47.jpg', title: 'Abraço do Tempo', desc: 'Parado neste momento contigo' },
-  { src: '/assets/galeria/Gsstúdioangola-52.jpg', title: 'Beleza Infinita', desc: 'Mais linda a cada olhar' },
-  { src: '/assets/galeria/Gsstúdioangola-62.jpg', title: 'Sintonia Perfeita', desc: 'Em harmonia com o meu universo' },
-  { src: '/assets/galeria/Gsstúdioangola-68.jpg', title: 'Rainha do Meu Mundo', desc: 'Onde quer que estejas, és a minha casa' },
-  { src: '/assets/galeria/Gsstúdioangola-69.jpg', title: 'Olhar que Diz Tudo', desc: 'Sem palavras, já me disseste tudo' },
-  { src: '/assets/galeria/Gsstúdioangola-73.jpg', title: 'Encanto Real', desc: 'Mais do que um sonho, és a minha realidade' },
-  { src: '/assets/galeria/Gsstúdioangola-73-1.jpg', title: 'Dupla Perfeita', desc: 'Juntos somos invencíveis' },
-  { src: '/assets/galeria/Gsstúdioangola-74.jpg', title: 'Flor Rara', desc: 'Única em todo o universo' },
-  { src: '/assets/galeria/Gsstúdioangola-75.jpg', title: 'Magia Contigo', desc: 'Cada dia é uma aventura ao teu lado' },
-  { src: '/assets/galeria/Gsstúdioangola-76.jpg', title: 'Paz Profunda', desc: 'Contigo encontrei o meu lugar no mundo' },
-  { src: '/assets/galeria/Gsstúdioangola-78.jpg', title: 'Energia Pura', desc: 'A tua presença transforma tudo' },
-  { src: '/assets/galeria/Gsstúdioangola-80.jpg', title: 'Para Sempre', desc: 'Este amor não tem fim' },
+  { src: '/assets/gallery-1.jpg', title: 'Momentos Dourados', desc: 'O teu sorriso ilumina o meu mundo' },
+  { src: '/assets/gallery-2.jpg', title: 'Surpresas Especiais', desc: 'Cada presente tem um pedaço do meu coração' },
+  { src: '/assets/gallery-3.jpg', title: 'Sonhos ao Pôr do Sol', desc: 'A caminhar juntos para o sempre' },
+  { src: '/assets/gallery-4.jpg', title: 'Amor em Flor', desc: 'Como as flores, o meu amor por ti cresce' },
+  { src: '/assets/gallery-5.jpg', title: 'Noites à Luz das Velas', desc: 'Momentos íntimos só para nós' },
+  { src: '/assets/gallery-6.jpg', title: 'Noites Estreladas', desc: 'Sob o mesmo céu, sempre unidos' },
 ];
 
 // Bloqueia clique direito e drag nas imagens
