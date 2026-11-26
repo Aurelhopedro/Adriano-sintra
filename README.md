@@ -1,4 +1,4 @@
-# Gabriela 💛
+# Adriano Sintra 💛
 
 Um presente interativo especial — memórias, música e amor.
 
