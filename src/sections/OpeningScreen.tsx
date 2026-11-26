@@ -72,7 +72,7 @@ export default function OpeningScreen({ onEnter }: OpeningScreenProps) {
       />
 
       <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-xl">
-        {/* Foto da homenageada */}
+        {/* Foto do homenageado */}
         <div
           ref={photoRef}
           className="w-[200px] h-[200px] md:w-[280px] md:h-[280px] rounded-full overflow-hidden border-[3px] border-[#D4A853]"
@@ -82,7 +82,7 @@ export default function OpeningScreen({ onEnter }: OpeningScreenProps) {
         >
           <img
             src="/assets/hero-photo.jpg"
-            alt="Gabriela Marques"
+            alt="Adriano Sintra"
             className="w-full h-full object-cover"
           />
         </div>
@@ -92,7 +92,7 @@ export default function OpeningScreen({ onEnter }: OpeningScreenProps) {
           ref={nameRef}
           className="font-display text-[2.5rem] md:text-[4rem] font-semibold mt-8 tracking-wide text-golden-gradient leading-tight"
         >
-          GABRIELA MARQUES
+          ADRIANO SINTRA
         </h1>
 
         {/* Subtítulo */}
@@ -100,7 +100,7 @@ export default function OpeningScreen({ onEnter }: OpeningScreenProps) {
           ref={subtitleRef}
           className="font-accent text-xl md:text-2xl italic mt-4 text-[#E8E2D8]"
         >
-          Um presente especial para celebrar a tua Licenciatura em Contabilidade e Administração.
+          Um presente especial para celebrar esta grande conquista.
         </p>
 
         {/* Botão */}
