@@ -68,42 +68,31 @@ export default function MainLetter() {
 
             {/* Saudação */}
             <h3 className="font-display text-2xl font-medium text-[#D4A853] mb-6">
-              Querida Gabriela,
+              Querido Adriano,
             </h3>
 
             {/* Corpo da carta */}
             <div className="font-accent text-base md:text-lg text-[#F5F0E8] space-y-5" style={{ lineHeight: 1.9 }}>
               <p>
                 Neste dia, enquanto celebras esta grande conquista, encontro-me tomado pelo
-                privilégio de te conhecer. A tua presença na minha vida é motivo de grande
+                privilégio de te conhecer. A tua presença é motivo de grande
                 gratidão e admiração.
               </p>
               <p>
-                Desde que os nossos caminhos se cruzaram, testemunhei a tua dedicação, a tua
+                Testemunhei a tua dedicação, a tua
                 garra e a tua determinação em ir sempre mais além. Acompanhar essa jornada foi
                 inspirador, e vejo em ti um exemplo de força e superação.
               </p>
               <p>
-                A tua força inspira-me e a tua bondade humilha-me. Cada conquista tua é um
-                lembrete de que trabalho e persistência realmente valem a pena, e sou grato
-                por poder celebrar isso ao teu lado.
+                A tua força inspira e a tua bondade humilha. Cada conquista tua é um
+                lembrete de que trabalho e persistência realmente valem a pena.
               </p>
               <p>
-                Neste dia especial, quero que saibas que és admirada e respeitada além de
+                Neste dia especial, quero que saibas que és admirado e respeitado além de
                 qualquer medida. Que esta nova fase da tua vida te traga todo o sucesso,
                 reconhecimento e alegria que tão generosamente dás a todos à tua volta.
               </p>
             </div>
-
-            {/* Fecho */}
-            <p className="font-accent text-lg italic text-[#E8E2D8] mt-8">
-              Com toda a admiração,
-            </p>
-
-            {/* Assinatura */}
-            <p className="font-display text-2xl font-semibold text-[#D4A853] mt-3">
-              Aurélio
-            </p>
           </div>
         </div>
       </div>
