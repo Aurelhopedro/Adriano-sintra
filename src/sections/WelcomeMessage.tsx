@@ -11,7 +11,6 @@ export default function WelcomeMessage() {
   const decorRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const bodyRef = useRef<HTMLParagraphElement>(null);
-  const sigRef = useRef<HTMLParagraphElement>(null);
 
   useGSAP(() => {
     if (!sectionRef.current) return;
@@ -24,8 +23,7 @@ export default function WelcomeMessage() {
 
     tl.fromTo(decorRef.current, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.6 })
       .fromTo(titleRef.current, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8 }, '-=0.3')
-      .fromTo(bodyRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8 }, '-=0.4')
-      .fromTo(sigRef.current, { opacity: 0 }, { opacity: 1, duration: 0.6 }, '-=0.3');
+      .fromTo(bodyRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8 }, '-=0.4');
   }, { scope: sectionRef });
 
   return (
@@ -54,7 +52,7 @@ export default function WelcomeMessage() {
           ref={titleRef}
           className="font-display text-3xl md:text-5xl font-medium text-[#D4A853] mb-8"
         >
-          Parabéns, Gabriela
+          Parabéns, Adriano
         </h2>
 
         <p
@@ -63,18 +61,10 @@ export default function WelcomeMessage() {
           style={{ lineHeight: 1.8 }}
         >
           Neste momento tão importante da tua vida, quis dar-te algo tão especial quanto esta conquista.
-          Isto não é apenas uma mensagem — é um tributo à responsável, proactiva e dedicada mulher
-          que passou anos a construir a sua Licenciatura em Contabilidade e Administração no ISPOCAB.
+          Isto não é apenas uma mensagem — é um tributo à responsável, proactiva e dedicada pessoa
+          que passou anos a construir o seu caminho com dedicação e esforço.
           Cada parte desta experiência foi criada a pensar em ti, porque mereces celebrar esta conquista
           em grande estilo.
-        </p>
-
-        <p
-          ref={sigRef}
-          className="font-accent text-base italic text-[#E8B4B4] mt-10 text-right"
-        >
-          Com muito orgulho,<br />
-          Aurélio
         </p>
       </div>
     </section>
