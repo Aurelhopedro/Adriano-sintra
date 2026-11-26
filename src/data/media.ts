@@ -5,14 +5,14 @@
 export const musicas = [
   {
     id: 1,
-    titulo: 'Gabriela Joana',
+    titulo: 'Adriano Sintra',
     artista: 'Especial',
     duracao: '',
     src: '/assets/music/Gabriela Joana.mp3',
   },
   {
     id: 2,
-    titulo: 'Gabriela Joana (Versão 2)',
+    titulo: 'Adriano Sintra (Versão 2)',
     artista: 'Especial',
     duracao: '',
     src: '/assets/music/Gabriela Joana (1).mp3',
@@ -20,14 +20,14 @@ export const musicas = [
   {
     id: 3,
     titulo: 'Atos 2',
-    artista: 'Gabriela Rocha',
+    artista: 'Especial',
     duracao: '',
     src: '/assets/music/GABRIELA ROCHA- ATOS 2.m4a',
   },
   {
     id: 4,
     titulo: 'Eu Navegarei',
-    artista: 'Gabriela Rocha',
+    artista: 'Especial',
     duracao: '',
     src: '/assets/music/GABRIELA ROCHA- Eu Navegarei.m4a',
   },
@@ -43,7 +43,7 @@ export const musicas = [
 export const videos = [
   {
     id: 1,
-    titulo: 'Carta Para a Gabriela',
+    titulo: 'Carta Para o Adriano',
     src: '/assets/videos/Carta_para_Isilda.mp4',
     thumbnail: '/assets/video-thumbnail.jpg',
   },
