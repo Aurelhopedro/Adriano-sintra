@@ -41,12 +41,6 @@ export default function FinalMessage({ onReplay }: FinalMessageProps) {
       '-=0.4'
     )
     .fromTo(
-      sectionRef.current.querySelector('.final-signature'),
-      { opacity: 0 },
-      { opacity: 1, duration: 0.6 },
-      '-=0.3'
-    )
-    .fromTo(
       sectionRef.current.querySelector('.final-button'),
       { opacity: 0, scale: 0.9 },
       { opacity: 1, scale: 1, duration: 0.6 },
@@ -87,20 +81,15 @@ export default function FinalMessage({ onReplay }: FinalMessageProps) {
         </div>
 
         <h2 className="final-title font-display text-3xl md:text-5xl font-semibold text-[#D4A853] mb-8 leading-tight">
-          Parabéns Pela Conquista,{'\n'}Gabriela
+          Parabéns Pela Conquista,{'\n'}Adriano Sintra
         </h2>
 
         <p className="final-message font-accent text-base md:text-lg text-[#F5F0E8] leading-relaxed mb-10"
           style={{ lineHeight: 1.9 }}>
-          Gabriela, ao chegar ao fim desta experiência, sinto-me cheio de orgulho por ti. És a prova
-          viva de que dedicação e esforço valem a pena. Tornares-te Licenciada em Contabilidade e Administração
-          pelo ISPOCAB é o resultado de noites sem dormir, dúvidas superadas e uma vontade inabalável de vencer.
-          Que esta conquista seja apenas o início de tudo o que ainda vais alcançar. Estarei sempre por perto,
-          torcendo por todo o caminho que ainda tens pela frente.
-        </p>
-
-        <p className="final-signature font-display text-xl font-medium text-[#E8B4B4]">
-          Com toda a admiração,{'\n'}Aurélio
+          Adriano, ao chegar ao fim desta experiência, sinto-me cheio de orgulho por ti. És a prova
+          viva de que dedicação e esforço valem a pena. Esta conquista é o resultado de noites sem
+          dormir, dúvidas superadas e uma vontade inabalável de vencer.
+          Que este momento seja apenas o início de tudo o que ainda vais alcançar.
         </p>
 
         <button
@@ -112,7 +101,7 @@ export default function FinalMessage({ onReplay }: FinalMessageProps) {
         </button>
 
         <p className="mt-16 text-xs font-body text-[#8A8498]">
-          Feito com muito orgulho para Gabriela Marques
+          Feito com muito orgulho para Adriano Sintra
         </p>
       </div>
     </section>
