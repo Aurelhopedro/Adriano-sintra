@@ -4,15 +4,10 @@ import WelcomeMessage from '@/sections/WelcomeMessage';
 import MainLetter from '@/sections/MainLetter';
 import MemoryGallery from '@/sections/MemoryGallery';
 import Timeline from '@/sections/Timeline';
-// import MiniGame from '@/sections/MiniGame';
-// import MemoryTree from '@/sections/MemoryTree';
-// import MemoryGarden from '@/sections/MemoryGarden';
 import SpecialPlaylist from '@/sections/SpecialPlaylist';
-// import SurpriseVideo from '@/sections/SurpriseVideo';
 import TimeCounter from '@/sections/TimeCounter';
 import StarrySky from '@/sections/StarrySky';
 import NaoTocaNaBeca from '@/sections/NaoTocaNaBeca';
-// import ConfettiCelebration from '@/sections/ConfettiCelebration';
 import FinalMessage from '@/sections/FinalMessage';
 import ParticleBackground from '@/components/ParticleBackground';
 import AudioController from '@/components/AudioController';
@@ -20,12 +15,16 @@ import { useBackgroundMusic } from '@/context/BackgroundMusicContext';
 
 export default function Home() {
   const [hasEntered, setHasEntered] = useState(false);
-  const { } = useBackgroundMusic();
+  const { toggle } = useBackgroundMusic();
   const mainRef = useRef<HTMLDivElement>(null);
 
+  // handleEnter é chamado pelo botão da OpeningScreen — dentro do evento de clique
+  // É AQUI que iniciamos a música, ainda dentro do gesto do utilizador
   const handleEnter = useCallback(() => {
-    setHasEntered(true);
+    // Iniciar música imediatamente — ainda estamos dentro do evento de clique
     (window as any).__startBgMusic?.();
+    // Só depois fazemos a transição visual
+    setHasEntered(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -61,15 +60,10 @@ export default function Home() {
             <MainLetter />
             <MemoryGallery />
             <Timeline />
-            {/* MiniGame desativado */}
-            {/* MemoryTree desativado */}
-            {/* MemoryGarden desativado */}
             <SpecialPlaylist />
-            {/* SurpriseVideo desativado */}
             <TimeCounter />
             <StarrySky />
             <NaoTocaNaBeca />
-            {/* ConfettiCelebration desativado */}
             <FinalMessage onReplay={handleReplay} />
           </main>
 
