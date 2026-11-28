@@ -3,12 +3,17 @@
   "installCommand": "npm install",
   "outputDirectory": "dist",
   "framework": "vite",
+  "rewrites": [
+    { "source": "/assets/music/beca.mp3", "destination": "/assets/music/N%C3%83O_TOCA_NA_BECA_-_Adjacente_Work_%C3%A9_Work(256k).mp3" },
+    { "source": "/assets/music/fundo.mp3", "destination": "/assets/music/m%C3%BAsica%20de%20fundo.mp3" }
+  ],
   "headers": [
     {
       "source": "/assets/music/(.*)",
       "headers": [
         { "key": "Accept-Ranges", "value": "bytes" },
-        { "key": "Cache-Control", "value": "public, max-age=31536000" }
+        { "key": "Cache-Control", "value": "no-cache" },
+        { "key": "Content-Type", "value": "audio/mpeg" }
       ]
     }
   ]
