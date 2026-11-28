@@ -1,22 +1,22 @@
 // ============================================================
 // FICHEIROS DE MÚSICA E VÍDEO
-// URL encoding igual ao repo Gabriela que funciona
 // ============================================================
 
+// Playlist visível na app — só estas duas músicas aparecem na lista
 export const musicas = [
   {
     id: 1,
-    titulo: 'Música de Fundo',
-    artista: 'Especial',
-    duracao: '',
-    src: '/assets/music/m%C3%BAsica%20de%20fundo.mp3',
-  },
-  {
-    id: 2,
     titulo: 'Não Toca na Beca',
     artista: 'Adjacente - Work é Work',
     duracao: '',
-    src: '/assets/music/N%C3%83O_TOCA_NA_BECA_-_Adjacente_Work_%C3%A9_Work(256k).mp3',
+    src: '/assets/music/NÃO_TOCA_NA_BECA_-_Adjacente_Work_é_Work(256k).mp3',
+  },
+  {
+    id: 2,
+    titulo: 'Tô Ir Mbora',
+    artista: 'Otawaza Ft Gumastó',
+    duracao: '',
+    src: '/assets/music/To_Ir_Mbora_-_Otawaza_Ft_Gumastó(256k).mp3',
   },
 ];
 
