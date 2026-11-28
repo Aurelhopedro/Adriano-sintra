@@ -6,7 +6,7 @@ import MemoryGallery from '@/sections/MemoryGallery';
 import Timeline from '@/sections/Timeline';
 // import MiniGame from '@/sections/MiniGame';
 // import MemoryTree from '@/sections/MemoryTree';
-import MemoryGarden from '@/sections/MemoryGarden';
+// import MemoryGarden from '@/sections/MemoryGarden';
 import SpecialPlaylist from '@/sections/SpecialPlaylist';
 // import SurpriseVideo from '@/sections/SurpriseVideo';
 import TimeCounter from '@/sections/TimeCounter';
@@ -63,7 +63,7 @@ export default function Home() {
             <Timeline />
             {/* MiniGame desativado */}
             {/* MemoryTree desativado */}
-            <MemoryGarden />
+            {/* MemoryGarden desativado */}
             <SpecialPlaylist />
             {/* SurpriseVideo desativado */}
             <TimeCounter />
