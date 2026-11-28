@@ -55,7 +55,7 @@ jobs:
         run: |
           cat > capacitor.config.json << 'EOF'
           {
-            "appId": "com.aurelhopedro.adriano-sintra",
+            "appId": "com.aurelhopedro.adrianosintra",
             "appName": "Adriano Sintra",
             "webDir": "dist",
             "server": {
@@ -66,11 +66,8 @@ jobs:
 
       - name: Adicionar plataforma Android e sincronizar
         run: |
-          # Remover pasta android se existir de forma incompleta
           rm -rf android
-          # Adicionar a plataforma (cria a pasta android/ do zero)
           npx cap add android
-          # Sincronizar o build web com o projeto Android
           npx cap sync android
 
       - name: Corrigir nome da app no strings.xml
