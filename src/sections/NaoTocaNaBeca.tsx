@@ -4,8 +4,8 @@ import { galeriaEstrelas } from '@/data/media';
 import { useBackgroundMusic } from '@/context/BackgroundMusicContext';
 
 const SEGUNDOS_POR_FOTO = 7;
-// Constrói o URL codificando apenas o nome do ficheiro
-const MUSICA_SRC = '/assets/music/' + encodeURIComponent('NÃO_TOCA_NA_BECA_-_Adjacente_Work_é_Work(256k).mp3');
+// Nome real do ficheiro — sem encodeURIComponent (o browser trata sozinho)
+const MUSICA_SRC = '/assets/music/NÃO_TOCA_NA_BECA_-_Adjacente_Work_é_Work(256k).mp3';
 
 const TRANSICOES = [
   { nome: 'photo-zoom-in', brilho: true },
@@ -23,7 +23,6 @@ export default function NaoTocaNaBeca() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const { pause: pauseBg, resume: resumeBg } = useBackgroundMusic();
 
-  // Pré-carrega o áudio ao montar
   useEffect(() => {
     const audio = new Audio(MUSICA_SRC);
     audio.loop = true;
@@ -36,7 +35,6 @@ export default function NaoTocaNaBeca() {
     };
   }, []);
 
-  // Avança a foto ou fecha ao chegar na última
   useEffect(() => {
     if (!isOpen) return;
     timerRef.current = setTimeout(() => {
@@ -52,13 +50,12 @@ export default function NaoTocaNaBeca() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, indiceAtual]);
 
-  // Controla a música da beca
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
     if (isOpen) {
       audio.currentTime = 0;
-      audio.play().catch(() => {});
+      audio.play().catch((err) => console.warn('[Beca] Erro ao tocar música:', err));
     } else {
       audio.pause();
       audio.currentTime = 0;
