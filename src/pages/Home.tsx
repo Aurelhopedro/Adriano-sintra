@@ -11,7 +11,7 @@ import SpecialPlaylist from '@/sections/SpecialPlaylist';
 // import SurpriseVideo from '@/sections/SurpriseVideo';
 import TimeCounter from '@/sections/TimeCounter';
 import StarrySky from '@/sections/StarrySky';
-// import NaoTocaNaBeca from '@/sections/NaoTocaNaBeca';
+import NaoTocaNaBeca from '@/sections/NaoTocaNaBeca';
 // import ConfettiCelebration from '@/sections/ConfettiCelebration';
 import FinalMessage from '@/sections/FinalMessage';
 import ParticleBackground from '@/components/ParticleBackground';
@@ -68,7 +68,7 @@ export default function Home() {
             {/* SurpriseVideo desativado */}
             <TimeCounter />
             <StarrySky />
-            {/* NaoTocaNaBeca desativado */}
+            <NaoTocaNaBeca />
             {/* ConfettiCelebration desativado */}
             <FinalMessage onReplay={handleReplay} />
           </main>
