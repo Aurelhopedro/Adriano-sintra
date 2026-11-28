@@ -1,11 +1,25 @@
 import { createContext, useContext, useRef, useState, useCallback, useEffect } from 'react';
 import type { ReactNode } from 'react';
 
+const PLAYLIST = [
+  {
+    src: '/assets/music/m%C3%BAsica%20de%20fundo%20(1).mp3',
+    title: 'Música de Fundo',
+  },
+  {
+    src: '/assets/music/N%C3%83O_TOCA_NA_BECA_-_Adjacente_Work_%C3%A9_Work(256k).mp3',
+    title: 'Não Toca na Beca',
+  },
+];
+
 interface BackgroundMusicContextType {
   isPlaying: boolean;
+  currentTitle: string;
+  currentIndex: number;
   toggle: () => void;
   pause: () => void;
   resume: () => void;
+  next: () => void;
 }
 
 const BackgroundMusicContext = createContext<BackgroundMusicContextType | null>(null);
@@ -13,50 +27,92 @@ const BackgroundMusicContext = createContext<BackgroundMusicContextType | null>(
 export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [currentIndex, setCurrentIndex] = useState(0);
   const userWantsPlay = useRef(false);
-  const pauseCount = useRef(0);
+  const pauseCount = useRef(false);
 
-  const getAudio = useCallback(() => {
-    if (!audioRef.current) {
-      audioRef.current = new Audio('/assets/music/m%C3%BAsica%20de%20fundo.mp3');
-      audioRef.current.loop = true;
+  const loadTrack = useCallback((index: number) => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.src = PLAYLIST[index].src;
+      audioRef.current.load();
+    } else {
+      audioRef.current = new Audio(PLAYLIST[index].src);
       audioRef.current.volume = 0.2;
     }
-    return audioRef.current;
+    audioRef.current!.volume = 0.2;
   }, []);
 
-  const applyState = useCallback(() => {
-    const audio = getAudio();
-    if (userWantsPlay.current && pauseCount.current === 0) {
-      audio.play().catch(() => {});
-      setIsPlaying(true);
-    } else {
-      audio.pause();
-      setIsPlaying(false);
-    }
-  }, [getAudio]);
+  const playAudio = useCallback(() => {
+    audioRef.current?.play().catch(() => {});
+    setIsPlaying(true);
+  }, []);
+
+  const pauseAudio = useCallback(() => {
+    audioRef.current?.pause();
+    setIsPlaying(false);
+  }, []);
+
+  // Avança para próxima faixa
+  const next = useCallback(() => {
+    setCurrentIndex(prev => {
+      const nextIndex = (prev + 1) % PLAYLIST.length;
+      loadTrack(nextIndex);
+      if (userWantsPlay.current && !pauseCount.current) {
+        audioRef.current?.play().catch(() => {});
+        setIsPlaying(true);
+      }
+      return nextIndex;
+    });
+  }, [loadTrack]);
+
+  // Inicializa faixa e listener de fim
+  useEffect(() => {
+    loadTrack(0);
+    const handleEnded = () => {
+      setCurrentIndex(prev => {
+        const nextIndex = (prev + 1) % PLAYLIST.length;
+        loadTrack(nextIndex);
+        if (userWantsPlay.current && !pauseCount.current) {
+          audioRef.current?.play().catch(() => {});
+          setIsPlaying(true);
+        }
+        return nextIndex;
+      });
+    };
+    audioRef.current?.addEventListener('ended', handleEnded);
+    return () => {
+      audioRef.current?.removeEventListener('ended', handleEnded);
+      audioRef.current?.pause();
+    };
+  }, [loadTrack]);
 
   const toggle = useCallback(() => {
-    userWantsPlay.current = !userWantsPlay.current;
-    applyState();
-  }, [applyState]);
+    if (userWantsPlay.current) {
+      userWantsPlay.current = false;
+      pauseAudio();
+    } else {
+      userWantsPlay.current = true;
+      if (!pauseCount.current) playAudio();
+    }
+  }, [playAudio, pauseAudio]);
 
   const pause = useCallback(() => {
-    pauseCount.current += 1;
-    applyState();
-  }, [applyState]);
+    pauseCount.current = true;
+    pauseAudio();
+  }, [pauseAudio]);
 
   const resume = useCallback(() => {
-    pauseCount.current = Math.max(0, pauseCount.current - 1);
-    applyState();
-  }, [applyState]);
+    pauseCount.current = false;
+    if (userWantsPlay.current) playAudio();
+  }, [playAudio]);
 
   const startOnFirstInteraction = useCallback(() => {
     if (!userWantsPlay.current) {
       userWantsPlay.current = true;
-      applyState();
+      if (!pauseCount.current) playAudio();
     }
-  }, [applyState]);
+  }, [playAudio]);
 
   useEffect(() => {
     (window as any).__startBgMusic = startOnFirstInteraction;
@@ -64,7 +120,15 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
   }, [startOnFirstInteraction]);
 
   return (
-    <BackgroundMusicContext.Provider value={{ isPlaying, toggle, pause, resume }}>
+    <BackgroundMusicContext.Provider value={{
+      isPlaying,
+      currentTitle: PLAYLIST[currentIndex].title,
+      currentIndex,
+      toggle,
+      pause,
+      resume,
+      next,
+    }}>
       {children}
     </BackgroundMusicContext.Provider>
   );
