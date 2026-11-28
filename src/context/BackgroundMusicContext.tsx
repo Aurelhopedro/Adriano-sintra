@@ -10,8 +10,8 @@ interface BackgroundMusicContextType {
 
 const BackgroundMusicContext = createContext<BackgroundMusicContextType | null>(null);
 
-// Constrói o URL codificando apenas o nome do ficheiro, mantendo a barra
-const BG_MUSIC_URL = '/assets/music/' + encodeURIComponent('música de fundo.mp3');
+// URL limpo via rewrite do Vercel
+const BG_MUSIC_URL = '/assets/music/bg.mp3';
 
 export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
