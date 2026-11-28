@@ -6,12 +6,30 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const timelineEvents = [
-  { date: '2006 – 2013', year: '', title: 'Escola do Simulambuco', desc: '2ª à 6ª Classe, em Cabinda — os primeiros passos de uma longa e bonita caminhada.' },
-  { date: '2014 – 2016', year: '', title: 'Colégio Padre Pitra', desc: '7ª, 8ª e 9ª Classe, em Cabinda.' },
-  { date: '2017', year: '', title: 'Colégio Pitágoras', desc: '10ª Classe, Curso de Contabilidade e Gestão, em Lubango.' },
-  { date: '2018 – 2020/21', year: '', title: 'Complexo Escolar Bankazi', desc: 'Curso Médio em Contabilidade e Gestão, da 11ª à 13ª Classe.' },
-  { date: '2021 – 2025/26', year: '', title: 'ISPOCAB', desc: 'Licenciatura em Contabilidade e Administração no Instituto Superior Politécnico Católico de Benguela.' },
-  { date: '10 de Julho', year: '2026', title: 'A Defesa', desc: 'O dia em que mostraste ao mundo tudo o que conquistaste, depois de tantos anos de dedicação.' },
+  {
+    date: 'Ensino Secundário',
+    year: '',
+    title: 'Escola Barão de Puna — Cabinda',
+    desc: '7ª, 8ª e 9ª Classe. Foi aqui que a base foi construída, passo a passo, com determinação.',
+  },
+  {
+    date: '2014 – 2016',
+    year: '',
+    title: 'Colégio Padre Pitra — Cabinda',
+    desc: 'Ensino Médio no Curso de Ciências Económicas, da 10ª à 12ª Classe. Três anos de crescimento e aprendizagem que moldaram o caminho.',
+  },
+  {
+    date: '2019 – 2024',
+    year: '',
+    title: 'Universidade Católica de Benguela',
+    desc: 'Licenciatura em Direito na Faculdade de Direito — cinco anos de dedicação, esforço e superação. Uma conquista que ficará para sempre.',
+  },
+  {
+    date: '2024',
+    year: '',
+    title: 'A Conquista',
+    desc: 'O momento em que tudo valeu a pena. Graduado em Direito, com o coração cheio de gratidão por todos que caminharam ao meu lado.',
+  },
 ];
 
 export default function Timeline() {
@@ -63,7 +81,7 @@ export default function Timeline() {
     >
       <div className="max-w-4xl mx-auto">
         <h2 className="font-display text-3xl md:text-4xl font-medium text-[#D4A853] text-center mb-16">
-          A Tua Jornada Até Aqui
+          A Minha Jornada
         </h2>
 
         <div className="relative">
