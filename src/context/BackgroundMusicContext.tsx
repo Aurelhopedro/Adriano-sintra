@@ -10,10 +10,10 @@ interface BackgroundMusicContextType {
 
 const BackgroundMusicContext = createContext<BackgroundMusicContextType | null>(null);
 
-// Ficheiros de música disponíveis no repositório
+// Playlist com os ficheiros reais do repositório
 const PLAYLIST = [
-  '/assets/music/m%C3%BAsica%20de%20fundo.mp3',
-  '/assets/music/N%C3%83O_TOCA_NA_BECA_-_Adjacente_Work_%C3%A9_Work(256k).mp3',
+  '/assets/music/música de fundo.mp3',
+  '/assets/music/NÃO_TOCA_NA_BECA_-_Adjacente_Work_é_Work(256k).mp3',
 ];
 
 export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
@@ -30,7 +30,6 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
       audio.volume = 0.35;
       audio.preload = 'auto';
 
-      // Avança para a próxima música quando acabar
       audio.addEventListener('ended', () => {
         currentIndex.current = (currentIndex.current + 1) % PLAYLIST.length;
         audio.src = PLAYLIST[currentIndex.current];
