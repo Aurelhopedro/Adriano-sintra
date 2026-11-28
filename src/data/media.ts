@@ -1,6 +1,6 @@
 // ============================================================
 // FICHEIROS DE MÚSICA E VÍDEO
-// URLs simples via rewrite do Vercel — sem caracteres especiais
+// URL encoding igual ao repo Gabriela que funciona
 // ============================================================
 
 export const musicas = [
@@ -9,14 +9,14 @@ export const musicas = [
     titulo: 'Música de Fundo',
     artista: 'Especial',
     duracao: '',
-    src: '/assets/music/fundo.mp3',
+    src: '/assets/music/m%C3%BAsica%20de%20fundo.mp3',
   },
   {
     id: 2,
     titulo: 'Não Toca na Beca',
     artista: 'Adjacente - Work é Work',
     duracao: '',
-    src: '/assets/music/beca.mp3',
+    src: '/assets/music/N%C3%83O_TOCA_NA_BECA_-_Adjacente_Work_%C3%A9_Work(256k).mp3',
   },
 ];
 
