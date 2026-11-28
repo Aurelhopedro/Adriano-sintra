@@ -1,17 +1,14 @@
 // Service Worker — Adriano Sintra
 // Estratégia: Cache First para assets locais, Network First para HTML
 
-// ⚠️ Incrementar este número sempre que alterar ficheiros — força limpeza do cache antigo
-const CACHE_NAME = 'adriano-sintra-v6';
+const CACHE_NAME = 'adriano-sintra-v7';
 
-// Apenas ficheiros que EXISTEM no repositório
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './manifest.json',
 
-  // Imagens de fundo e UI
   './assets/background-texture.jpg',
   './assets/confetti-bg.jpg',
   './assets/final-bg.jpg',
@@ -23,7 +20,6 @@ const PRECACHE_ASSETS = [
   './assets/tree-bg.jpg',
   './assets/video-thumbnail.jpg',
 
-  // Galeria principal (gallery-1 a gallery-8 existem)
   './assets/gallery-1.jpg',
   './assets/gallery-2.jpg',
   './assets/gallery-3.jpg',
@@ -36,8 +32,8 @@ const PRECACHE_ASSETS = [
   // Músicas — nomes EXATOS dos ficheiros no repositório
   './assets/music/música de fundo (1).mp3',
   './assets/music/NÃO_TOCA_NA_BECA_-_Adjacente_Work_é_Work(256k).mp3',
+  './assets/music/To_Ir_Mbora_-_Otawaza_Ft_Gumastó(256k).mp3',
 
-  // Galeria Gsstúdioangola — ficheiros que EXISTEM
   './assets/galeria/Gsstúdioangola-4.jpg',
   './assets/galeria/Gsstúdioangola-5.jpg',
   './assets/galeria/Gsstúdioangola-13.jpg',
@@ -63,7 +59,6 @@ const PRECACHE_ASSETS = [
   './assets/galeria/Gsstúdioangola-80.jpg',
 ];
 
-// Instalar SW — faz cache dos assets essenciais
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -78,7 +73,6 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// Ativar SW — apaga TODOS os caches antigos
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
@@ -94,7 +88,6 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Fetch — Network First para HTML, Cache First para assets
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
@@ -109,7 +102,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // HTML — Network First (sempre busca versão mais recente)
   if (isHTML) {
     event.respondWith(
       fetch(event.request).then((response) => {
@@ -124,7 +116,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Assets — Network First para música (evita cache de ficheiros errados)
+  // Música — sempre Network First para garantir ficheiro correto
   const isAudio = url.pathname.includes('/music/');
   if (isAudio) {
     event.respondWith(
@@ -140,7 +132,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Outros assets locais — Cache First
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
