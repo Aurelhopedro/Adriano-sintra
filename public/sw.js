@@ -2,7 +2,7 @@
 // Estratégia: Cache First para assets locais, Network First para HTML
 
 // ⚠️ Incrementar este número sempre que alterar ficheiros — força limpeza do cache antigo
-const CACHE_NAME = 'adriano-sintra-v5';
+const CACHE_NAME = 'adriano-sintra-v6';
 
 // Apenas ficheiros que EXISTEM no repositório
 const PRECACHE_ASSETS = [
@@ -33,9 +33,9 @@ const PRECACHE_ASSETS = [
   './assets/gallery-7.jpg',
   './assets/gallery-8.jpg',
 
-  // Músicas que EXISTEM no repositório
+  // Músicas — nomes EXATOS dos ficheiros no repositório
+  './assets/music/música de fundo (1).mp3',
   './assets/music/NÃO_TOCA_NA_BECA_-_Adjacente_Work_é_Work(256k).mp3',
-  './assets/music/música de fundo.mp3',
 
   // Galeria Gsstúdioangola — ficheiros que EXISTEM
   './assets/galeria/Gsstúdioangola-4.jpg',
