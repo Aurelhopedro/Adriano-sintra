@@ -33,7 +33,6 @@ export default function WelcomeMessage() {
       style={{ background: '#0A0A0F' }}
     >
       <div className="max-w-2xl mx-auto text-center relative">
-        {/* Rosa brilho */}
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full pointer-events-none"
           style={{
@@ -41,7 +40,6 @@ export default function WelcomeMessage() {
           }}
         />
 
-        {/* Linha decorativa */}
         <div ref={decorRef} className="flex items-center justify-center gap-3 mb-10">
           <div className="w-12 h-[1px] bg-[#D4A853] opacity-40" />
           <Heart className="w-4 h-4 text-[#D4A853]" fill="#D4A853" />
@@ -52,7 +50,7 @@ export default function WelcomeMessage() {
           ref={titleRef}
           className="font-display text-3xl md:text-5xl font-medium text-[#D4A853] mb-8"
         >
-          Parabéns, Adriano
+          Com o Coração Cheio de Gratidão
         </h2>
 
         <p
@@ -60,11 +58,11 @@ export default function WelcomeMessage() {
           className="font-accent text-lg md:text-xl text-[#F5F0E8] leading-relaxed"
           style={{ lineHeight: 1.8 }}
         >
-          Neste momento tão importante da tua vida, quis dar-te algo tão especial quanto esta conquista.
-          Isto não é apenas uma mensagem — é um tributo à responsável, proactiva e dedicada pessoa
-          que passou anos a construir o seu caminho com dedicação e esforço.
-          Cada parte desta experiência foi criada a pensar em ti, porque mereces celebrar esta conquista
-          em grande estilo.
+          Hoje, ao chegar a este momento tão especial, o meu coração transborda de gratidão.
+          Não foi um caminho fácil — houve noites difíceis, dúvidas e momentos em que a força
+          pareceu escassear. Mas aqui estou. E cada passo que dei até aqui só foi possível
+          graças a todos que acreditaram em mim e caminharam ao meu lado.
+          Obrigado por fazerem parte desta conquista.
         </p>
       </div>
     </section>
