@@ -16,12 +16,9 @@ export default function Home() {
   const [hasEntered, setHasEntered] = useState(false);
   const mainRef = useRef<HTMLDivElement>(null);
 
-  // handleEnter é chamado pelo botão da OpeningScreen — dentro do evento de clique
-  // É AQUI que iniciamos a música, ainda dentro do gesto do utilizador
   const handleEnter = useCallback(() => {
-    // Iniciar música imediatamente — ainda estamos dentro do evento de clique
+    // Iniciar música dentro do evento de clique — evita bloqueio de autoplay
     (window as any).__startBgMusic?.();
-    // Só depois fazemos a transição visual
     setHasEntered(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
