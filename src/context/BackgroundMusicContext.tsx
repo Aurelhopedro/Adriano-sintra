@@ -1,13 +1,15 @@
 import { createContext, useContext, useRef, useState, useCallback, useEffect } from 'react';
 import type { ReactNode } from 'react';
 
+// ATENÇÃO: Os nomes dos ficheiros aqui têm de ser EXATAMENTE iguais aos do repositório.
+// O browser faz o encoding automaticamente — não usar %XX manualmente.
 const PLAYLIST = [
   {
-    src: '/assets/music/m%C3%BAsica%20de%20fundo%20(1).mp3',
+    src: '/assets/music/música de fundo (1).mp3',
     title: 'Música de Fundo',
   },
   {
-    src: '/assets/music/N%C3%83O_TOCA_NA_BECA_-_Adjacente_Work_%C3%A9_Work(256k).mp3',
+    src: '/assets/music/NÃO_TOCA_NA_BECA_-_Adjacente_Work_é_Work(256k).mp3',
     title: 'Não Toca na Beca',
   },
 ];
@@ -29,23 +31,34 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const userWantsPlay = useRef(false);
-  const pauseCount = useRef(false);
+  const pauseRequested = useRef(false);
 
-  const loadTrack = useCallback((index: number) => {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.src = PLAYLIST[index].src;
-      audioRef.current.load();
-    } else {
-      audioRef.current = new Audio(PLAYLIST[index].src);
+  const getOrCreateAudio = useCallback((index: number): HTMLAudioElement => {
+    if (!audioRef.current) {
+      audioRef.current = new Audio();
       audioRef.current.volume = 0.2;
+      audioRef.current.preload = 'auto';
     }
-    audioRef.current!.volume = 0.2;
+    return audioRef.current;
   }, []);
 
-  const playAudio = useCallback(() => {
-    audioRef.current?.play().catch(() => {});
-    setIsPlaying(true);
+  const loadTrack = useCallback((index: number) => {
+    const audio = getOrCreateAudio(index);
+    audio.pause();
+    audio.src = PLAYLIST[index].src;
+    audio.load();
+    audio.volume = 0.2;
+  }, [getOrCreateAudio]);
+
+  const playAudio = useCallback((): Promise<void> => {
+    const audio = audioRef.current;
+    if (!audio) return Promise.resolve();
+    return audio.play().then(() => {
+      setIsPlaying(true);
+    }).catch((err) => {
+      console.warn('[Music] play() bloqueado pelo browser:', err);
+      setIsPlaying(false);
+    });
   }, []);
 
   const pauseAudio = useCallback(() => {
@@ -53,39 +66,31 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
     setIsPlaying(false);
   }, []);
 
-  // Avança para próxima faixa
-  const next = useCallback(() => {
+  const advanceTrack = useCallback(() => {
     setCurrentIndex(prev => {
       const nextIndex = (prev + 1) % PLAYLIST.length;
       loadTrack(nextIndex);
-      if (userWantsPlay.current && !pauseCount.current) {
-        audioRef.current?.play().catch(() => {});
-        setIsPlaying(true);
+      if (userWantsPlay.current && !pauseRequested.current) {
+        audioRef.current?.play().then(() => setIsPlaying(true)).catch(() => {});
       }
       return nextIndex;
     });
   }, [loadTrack]);
 
-  // Inicializa faixa e listener de fim
+  // Inicializa áudio e regista listener de fim de faixa
   useEffect(() => {
     loadTrack(0);
-    const handleEnded = () => {
-      setCurrentIndex(prev => {
-        const nextIndex = (prev + 1) % PLAYLIST.length;
-        loadTrack(nextIndex);
-        if (userWantsPlay.current && !pauseCount.current) {
-          audioRef.current?.play().catch(() => {});
-          setIsPlaying(true);
-        }
-        return nextIndex;
-      });
-    };
-    audioRef.current?.addEventListener('ended', handleEnded);
+    const audio = audioRef.current!;
+    audio.addEventListener('ended', advanceTrack);
     return () => {
-      audioRef.current?.removeEventListener('ended', handleEnded);
-      audioRef.current?.pause();
+      audio.removeEventListener('ended', advanceTrack);
+      audio.pause();
     };
-  }, [loadTrack]);
+  }, [loadTrack, advanceTrack]);
+
+  const next = useCallback(() => {
+    advanceTrack();
+  }, [advanceTrack]);
 
   const toggle = useCallback(() => {
     if (userWantsPlay.current) {
@@ -93,24 +98,25 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
       pauseAudio();
     } else {
       userWantsPlay.current = true;
-      if (!pauseCount.current) playAudio();
+      if (!pauseRequested.current) playAudio();
     }
   }, [playAudio, pauseAudio]);
 
   const pause = useCallback(() => {
-    pauseCount.current = true;
+    pauseRequested.current = true;
     pauseAudio();
   }, [pauseAudio]);
 
   const resume = useCallback(() => {
-    pauseCount.current = false;
+    pauseRequested.current = false;
     if (userWantsPlay.current) playAudio();
   }, [playAudio]);
 
+  // Expõe função global para iniciar música a partir de um gesto do utilizador
   const startOnFirstInteraction = useCallback(() => {
     if (!userWantsPlay.current) {
       userWantsPlay.current = true;
-      if (!pauseCount.current) playAudio();
+      if (!pauseRequested.current) playAudio();
     }
   }, [playAudio]);
 
