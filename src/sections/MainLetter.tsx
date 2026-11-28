@@ -35,7 +35,6 @@ export default function MainLetter() {
       className="w-full min-h-screen flex items-center justify-center px-6 py-24"
       style={{ background: '#0A0A0F' }}
     >
-      {/* Brilho dourado */}
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
         style={{
@@ -45,7 +44,7 @@ export default function MainLetter() {
 
       <div className="max-w-2xl mx-auto w-full relative z-10">
         <p className="text-center text-sm font-body font-medium uppercase tracking-[0.2em] text-[#D4A853] mb-8">
-          Uma Mensagem Para Ti
+          Uma Carta de Gratidão
         </p>
 
         <div
@@ -60,38 +59,38 @@ export default function MainLetter() {
           }}
         >
           <div className="p-8 md:p-12">
-            {/* Cabeçalho */}
             <div className="flex flex-col items-center mb-8">
               <Heart className="w-6 h-6 text-[#D4A853] mb-3" />
               <div className="w-24 h-[1px] bg-[#D4A853] opacity-30" />
             </div>
 
-            {/* Saudação */}
             <h3 className="font-display text-2xl font-medium text-[#D4A853] mb-6">
-              Querido Adriano,
+              Do meu coração para o vosso,
             </h3>
 
-            {/* Corpo da carta */}
             <div className="font-accent text-base md:text-lg text-[#F5F0E8] space-y-5" style={{ lineHeight: 1.9 }}>
               <p>
-                Neste dia, enquanto celebras esta grande conquista, encontro-me tomado pelo
-                privilégio de te conhecer. A tua presença é motivo de grande
-                gratidão e admiração.
+                Há palavras que nunca chegam a ser ditas, não por falta de sentimento,
+                mas porque a gratidão profunda por vezes silencia a voz. Hoje quero que
+                essas palavras existam — escritas, guardadas, sentidas.
               </p>
               <p>
-                Testemunhei a tua dedicação, a tua
-                garra e a tua determinação em ir sempre mais além. Acompanhar essa jornada foi
-                inspirador, e vejo em ti um exemplo de força e superação.
+                Sou grato por cada pessoa que esteve presente nesta jornada. Pelos que ficaram
+                quando foi difícil, pelos que acreditaram quando eu próprio duvidei, e pelos
+                que comemoraram cada pequena vitória como se fosse a maior do mundo.
               </p>
               <p>
-                A tua força inspira e a tua bondade humilha. Cada conquista tua é um
-                lembrete de que trabalho e persistência realmente valem a pena.
+                Esta conquista não é só minha. É de todos os que investiram tempo, energia
+                e amor em mim. Levo-os comigo para cada próximo passo que der.
               </p>
               <p>
-                Neste dia especial, quero que saibas que és admirado e respeitado além de
-                qualquer medida. Que esta nova fase da tua vida te traga todo o sucesso,
-                reconhecimento e alegria que tão generosamente dás a todos à tua volta.
+                Que Deus abençoe cada um de vós tanto quanto me abençoaram ao estar ao meu lado.
+                Com todo o meu amor e reconhecimento — obrigado.
               </p>
+            </div>
+
+            <div className="mt-8 text-right">
+              <p className="font-display text-lg text-[#D4A853]">Adriano Sintra</p>
             </div>
           </div>
         </div>
