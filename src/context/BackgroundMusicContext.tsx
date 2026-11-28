@@ -10,6 +10,9 @@ interface BackgroundMusicContextType {
 
 const BackgroundMusicContext = createContext<BackgroundMusicContextType | null>(null);
 
+// URL com encoding correto para "música de fundo.mp3"
+const BG_MUSIC_URL = '/assets/music/m%C3%BAsica%20de%20fundo.mp3';
+
 export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -18,13 +21,19 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
 
   const getAudio = useCallback(() => {
     if (!audioRef.current) {
-      const audio = new Audio();
-      // Usa o ficheiro real que existe no repositório
-      audio.src = '/assets/music/m%C3%BAsica%20de%20fundo.mp3';
+      const audio = new Audio(BG_MUSIC_URL);
       audio.loop = true;
-      audio.volume = 0.3;
+      audio.volume = 0.35;
       audio.preload = 'auto';
       audioRef.current = audio;
+
+      // Log para debug
+      audio.addEventListener('canplaythrough', () => {
+        console.log('[BG Music] Pronto para tocar');
+      });
+      audio.addEventListener('error', (e) => {
+        console.error('[BG Music] Erro ao carregar:', e);
+      });
     }
     return audioRef.current;
   }, []);
@@ -32,9 +41,12 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
   const applyState = useCallback(() => {
     const audio = getAudio();
     if (userWantsPlay.current && pauseCount.current === 0) {
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+      const p = audio.play();
+      if (p !== undefined) {
+        p.then(() => setIsPlaying(true)).catch((err) => {
+          console.warn('[BG Music] play() bloqueado:', err);
+          setIsPlaying(false);
+        });
       }
     } else {
       audio.pause();
@@ -58,19 +70,30 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
   }, [applyState]);
 
   const startOnFirstInteraction = useCallback(() => {
+    // Pré-carrega o audio imediatamente
+    const audio = getAudio();
+    audio.load();
+
     if (!userWantsPlay.current) {
       userWantsPlay.current = true;
       applyState();
     }
-  }, [applyState]);
+  }, [applyState, getAudio]);
 
   useEffect(() => {
     (window as any).__startBgMusic = startOnFirstInteraction;
     return () => { delete (window as any).__startBgMusic; };
   }, [startOnFirstInteraction]);
 
+  // Cleanup ao desmontar
+  useEffect(() => {
+    return () => {
+      audioRef.current?.pause();
+    };
+  }, []);
+
   return (
-    <BackgroundMusicContext.Provider value={{ isPlaying, toggle, resume, pause }}>
+    <BackgroundMusicContext.Provider value={{ isPlaying, toggle, pause, resume }}>
       {children}
     </BackgroundMusicContext.Provider>
   );
