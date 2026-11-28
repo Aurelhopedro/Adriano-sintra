@@ -12,6 +12,10 @@ const PLAYLIST = [
     src: '/assets/music/NÃO_TOCA_NA_BECA_-_Adjacente_Work_é_Work(256k).mp3',
     title: 'Não Toca na Beca',
   },
+  {
+    src: '/assets/music/To_Ir_Mbora_-_Otawaza_Ft_Gumastó(256k).mp3',
+    title: 'Tô Ir Mbora — Otawaza Ft Gumastó',
+  },
 ];
 
 interface BackgroundMusicContextType {
@@ -33,7 +37,7 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
   const userWantsPlay = useRef(false);
   const pauseRequested = useRef(false);
 
-  const getOrCreateAudio = useCallback((index: number): HTMLAudioElement => {
+  const getOrCreateAudio = useCallback((): HTMLAudioElement => {
     if (!audioRef.current) {
       audioRef.current = new Audio();
       audioRef.current.volume = 0.2;
@@ -43,7 +47,7 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const loadTrack = useCallback((index: number) => {
-    const audio = getOrCreateAudio(index);
+    const audio = getOrCreateAudio();
     audio.pause();
     audio.src = PLAYLIST[index].src;
     audio.load();
@@ -77,7 +81,6 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
     });
   }, [loadTrack]);
 
-  // Inicializa áudio e regista listener de fim de faixa
   useEffect(() => {
     loadTrack(0);
     const audio = audioRef.current!;
@@ -112,7 +115,6 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
     if (userWantsPlay.current) playAudio();
   }, [playAudio]);
 
-  // Expõe função global para iniciar música a partir de um gesto do utilizador
   const startOnFirstInteraction = useCallback(() => {
     if (!userWantsPlay.current) {
       userWantsPlay.current = true;
