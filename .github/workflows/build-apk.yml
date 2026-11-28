@@ -59,8 +59,8 @@ jobs:
         run: |
           cat > capacitor.config.json << 'EOF'
           {
-            "appId": "com.aurelhopedro.isildajanuary",
-            "appName": "Isilda Januário",
+            "appId": "com.aurelhopedro.adriano-sintra",
+            "appName": "Adriano Sintra",
             "webDir": "dist",
             "server": {
               "androidScheme": "https"
@@ -129,6 +129,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Isilda Januario
-          path: "Isilda Januario.apk"
+          name: ADRIANO SINTRA 
+          path: "ADRIANO SINTRA.apk"
           retention-days: 7
