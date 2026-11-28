@@ -10,8 +10,8 @@ interface BackgroundMusicContextType {
 
 const BackgroundMusicContext = createContext<BackgroundMusicContextType | null>(null);
 
-// URL com encoding correto para "música de fundo.mp3"
-const BG_MUSIC_URL = '/assets/music/m%C3%BAsica%20de%20fundo.mp3';
+// Constrói o URL codificando apenas o nome do ficheiro, mantendo a barra
+const BG_MUSIC_URL = '/assets/music/' + encodeURIComponent('música de fundo.mp3');
 
 export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -26,14 +26,6 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
       audio.volume = 0.35;
       audio.preload = 'auto';
       audioRef.current = audio;
-
-      // Log para debug
-      audio.addEventListener('canplaythrough', () => {
-        console.log('[BG Music] Pronto para tocar');
-      });
-      audio.addEventListener('error', (e) => {
-        console.error('[BG Music] Erro ao carregar:', e);
-      });
     }
     return audioRef.current;
   }, []);
@@ -43,10 +35,7 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
     if (userWantsPlay.current && pauseCount.current === 0) {
       const p = audio.play();
       if (p !== undefined) {
-        p.then(() => setIsPlaying(true)).catch((err) => {
-          console.warn('[BG Music] play() bloqueado:', err);
-          setIsPlaying(false);
-        });
+        p.then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
       }
     } else {
       audio.pause();
@@ -70,10 +59,8 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
   }, [applyState]);
 
   const startOnFirstInteraction = useCallback(() => {
-    // Pré-carrega o audio imediatamente
     const audio = getAudio();
     audio.load();
-
     if (!userWantsPlay.current) {
       userWantsPlay.current = true;
       applyState();
@@ -85,11 +72,8 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
     return () => { delete (window as any).__startBgMusic; };
   }, [startOnFirstInteraction]);
 
-  // Cleanup ao desmontar
   useEffect(() => {
-    return () => {
-      audioRef.current?.pause();
-    };
+    return () => { audioRef.current?.pause(); };
   }, []);
 
   return (
