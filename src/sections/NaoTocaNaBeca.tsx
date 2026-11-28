@@ -4,9 +4,9 @@ import { galeriaEstrelas } from '@/data/media';
 import { useBackgroundMusic } from '@/context/BackgroundMusicContext';
 
 const SEGUNDOS_POR_FOTO = 7;
-const MUSICA_SRC = '/assets/music/NÃO_TOCA_NA_BECA_-_Adjacente_Work_é_Work(256k).mp3';
+// Nome real do ficheiro no repositório
+const MUSICA_SRC = '/assets/music/N%C3%83O_TOCA_NA_BECA_-_Adjacente_Work_%C3%A9_Work(256k).mp3';
 
-// Várias transições diferentes, para alternar foto a foto e não ficar repetitivo
 const TRANSICOES = [
   { nome: 'photo-zoom-in', brilho: true },
   { nome: 'photo-zoom-out', brilho: false },
@@ -20,13 +20,25 @@ export default function NaoTocaNaBeca() {
   const [isOpen, setIsOpen] = useState(false);
   const [indiceAtual, setIndiceAtual] = useState(0);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const audioRef = useRef<HTMLAudioElement>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const { pause: pauseBg, resume: resumeBg } = useBackgroundMusic();
 
-  // Avança a foto, ou fecha ao chegar na última após o tempo dela
+  // Pré-carrega o áudio ao montar
+  useEffect(() => {
+    const audio = new Audio();
+    audio.src = MUSICA_SRC;
+    audio.loop = true;
+    audio.preload = 'auto';
+    audioRef.current = audio;
+    return () => {
+      audio.pause();
+      audioRef.current = null;
+    };
+  }, []);
+
+  // Avança a foto ou fecha ao chegar na última
   useEffect(() => {
     if (!isOpen) return;
-
     timerRef.current = setTimeout(() => {
       if (indiceAtual + 1 < galeriaEstrelas.length) {
         setIndiceAtual(indiceAtual + 1);
@@ -34,21 +46,22 @@ export default function NaoTocaNaBeca() {
         fechar();
       }
     }, SEGUNDOS_POR_FOTO * 1000);
-
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, indiceAtual]);
 
-  // Controla a música: toca em loop enquanto o slideshow estiver aberto
+  // Controla a música da beca
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
-
     if (isOpen) {
       audio.currentTime = 0;
-      audio.play().catch(() => {});
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {});
+      }
     } else {
       audio.pause();
       audio.currentTime = 0;
@@ -74,8 +87,6 @@ export default function NaoTocaNaBeca() {
       className="w-full py-16 px-6 flex items-center justify-center"
       style={{ background: '#0A0A0F' }}
     >
-      <audio ref={audioRef} src={MUSICA_SRC} loop />
-
       <button
         onClick={abrir}
         className="font-display text-2xl md:text-3xl font-medium tracking-wide text-[#D4A853] hover:text-[#E8C878] transition-colors border border-[#D4A853]/40 rounded-full px-8 py-4 hover:border-[#D4A853]"
@@ -105,7 +116,6 @@ export default function NaoTocaNaBeca() {
               alt={`Foto ${indiceAtual + 1} de ${galeriaEstrelas.length}`}
               className="max-w-[92vw] max-h-[85vh] object-contain block"
             />
-            {/* Brilho dourado, só em algumas transições, para variar */}
             {transicaoAtual.brilho && (
               <span
                 className="absolute inset-0 pointer-events-none"
