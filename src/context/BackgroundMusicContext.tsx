@@ -10,10 +10,10 @@ interface BackgroundMusicContextType {
 
 const BackgroundMusicContext = createContext<BackgroundMusicContextType | null>(null);
 
-// Playlist com os ficheiros reais do repositório
+// URLs simples via rewrite do Vercel — sem caracteres especiais
 const PLAYLIST = [
-  '/assets/music/música de fundo.mp3',
-  '/assets/music/NÃO_TOCA_NA_BECA_-_Adjacente_Work_é_Work(256k).mp3',
+  '/assets/music/fundo.mp3',
+  '/assets/music/beca.mp3',
 ];
 
 export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
@@ -25,7 +25,7 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
 
   const getAudio = useCallback(() => {
     if (!audioRef.current) {
-      const audio = new Audio(PLAYLIST[currentIndex.current]);
+      const audio = new Audio(PLAYLIST[0]);
       audio.loop = false;
       audio.volume = 0.35;
       audio.preload = 'auto';
