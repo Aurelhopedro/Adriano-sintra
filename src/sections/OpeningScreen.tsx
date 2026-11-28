@@ -13,6 +13,7 @@ export default function OpeningScreen({ onEnter }: OpeningScreenProps) {
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const hintRef = useRef<HTMLParagraphElement>(null);
+
   useGSAP(() => {
     if (!containerRef.current) return;
 
@@ -50,10 +51,14 @@ export default function OpeningScreen({ onEnter }: OpeningScreenProps) {
   }, { scope: containerRef });
 
   const handleEnter = () => {
+    // ✅ Chama onEnter IMEDIATAMENTE — ainda dentro do evento de clique
+    // Isto é crítico para o autoplay de áudio funcionar nos browsers
+    onEnter();
+
+    // Animação de saída (apenas visual, música já foi iniciada)
     gsap.to(containerRef.current, {
       opacity: 0,
       duration: 0.5,
-      onComplete: onEnter,
     });
   };
 
