@@ -4,8 +4,8 @@ import { galeriaEstrelas } from '@/data/media';
 import { useBackgroundMusic } from '@/context/BackgroundMusicContext';
 
 const SEGUNDOS_POR_FOTO = 7;
-// Nome real do ficheiro — sem encodeURIComponent (o browser trata sozinho)
-const MUSICA_SRC = '/assets/music/NÃO_TOCA_NA_BECA_-_Adjacente_Work_é_Work(256k).mp3';
+// URL simples via rewrite do Vercel
+const MUSICA_SRC = '/assets/music/beca.mp3';
 
 const TRANSICOES = [
   { nome: 'photo-zoom-in', brilho: true },
@@ -55,7 +55,7 @@ export default function NaoTocaNaBeca() {
     if (!audio) return;
     if (isOpen) {
       audio.currentTime = 0;
-      audio.play().catch((err) => console.warn('[Beca] Erro ao tocar música:', err));
+      audio.play().catch((err) => console.warn('[Beca] Erro ao tocar:', err));
     } else {
       audio.pause();
       audio.currentTime = 0;
