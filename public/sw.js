@@ -1,7 +1,7 @@
-// Service Worker — Gabriela
+// Service Worker — Adriano Sintra
 // Estratégia: Cache First para assets locais, Network First para externos
 
-const CACHE_NAME = 'gabriela-v4';
+const CACHE_NAME = 'adriano-sintra-v1';
 
 // Ficheiros essenciais para funcionar offline
 const PRECACHE_ASSETS = [
@@ -218,7 +218,6 @@ const PRECACHE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      // Adiciona assets um a um para não falhar tudo se um asset falhar
       return Promise.allSettled(
         PRECACHE_ASSETS.map((url) =>
           cache.add(url).catch((err) => {
@@ -243,18 +242,30 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Fetch — Cache First para assets locais
+// Fetch — Network First para HTML (garante versão mais recente), Cache First para assets
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
-  const isLocal = url.origin === self.location.origin ||
-                  event.request.url.startsWith('chrome-extension://');
+  const isLocal = url.origin === self.location.origin;
+  const isHTML = event.request.destination === 'document' || url.pathname.endsWith('.html') || url.pathname === '/';
 
   if (!isLocal) {
-    // Externo (ex: Supabase) — tenta rede, falha silenciosamente
     event.respondWith(
       fetch(event.request).catch(() => new Response('', { status: 503 }))
+    );
+    return;
+  }
+
+  // HTML — Network First para sempre buscar a versão mais recente
+  if (isHTML) {
+    event.respondWith(
+      fetch(event.request).then((response) => {
+        if (!response || response.status !== 200) return response;
+        const toCache = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, toCache));
+        return response;
+      }).catch(() => caches.match(event.request).then((cached) => cached || new Response('Offline', { status: 503 })))
     );
     return;
   }
@@ -266,12 +277,8 @@ self.addEventListener('fetch', (event) => {
 
       return fetch(event.request).then((response) => {
         if (!response || response.status !== 200) return response;
-
         const toCache = response.clone();
-        caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, toCache);
-        });
-
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, toCache));
         return response;
       }).catch(() => new Response('Offline', { status: 503 }));
     })
