@@ -5,38 +5,17 @@
 export const musicas = [
   {
     id: 1,
-    titulo: 'Adriano Sintra',
-    artista: 'Especial',
-    duracao: '',
-    src: '/assets/music/Gabriela Joana.mp3',
-  },
-  {
-    id: 2,
-    titulo: 'Adriano Sintra (Versão 2)',
-    artista: 'Especial',
-    duracao: '',
-    src: '/assets/music/Gabriela Joana (1).mp3',
-  },
-  {
-    id: 3,
-    titulo: 'Atos 2',
-    artista: 'Especial',
-    duracao: '',
-    src: '/assets/music/GABRIELA ROCHA- ATOS 2.m4a',
-  },
-  {
-    id: 4,
-    titulo: 'Eu Navegarei',
-    artista: 'Especial',
-    duracao: '',
-    src: '/assets/music/GABRIELA ROCHA- Eu Navegarei.m4a',
-  },
-  {
-    id: 5,
     titulo: 'Não Toca na Beca',
     artista: 'Adjacente - Work é Work',
     duracao: '',
     src: '/assets/music/NÃO_TOCA_NA_BECA_-_Adjacente_Work_é_Work(256k).mp3',
+  },
+  {
+    id: 2,
+    titulo: 'Música de Fundo',
+    artista: 'Especial',
+    duracao: '',
+    src: '/assets/music/música de fundo.mp3',
   },
 ];
 
