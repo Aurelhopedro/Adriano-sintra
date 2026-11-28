@@ -11,11 +11,9 @@ import NaoTocaNaBeca from '@/sections/NaoTocaNaBeca';
 import FinalMessage from '@/sections/FinalMessage';
 import ParticleBackground from '@/components/ParticleBackground';
 import AudioController from '@/components/AudioController';
-import { useBackgroundMusic } from '@/context/BackgroundMusicContext';
 
 export default function Home() {
   const [hasEntered, setHasEntered] = useState(false);
-  const { toggle } = useBackgroundMusic();
   const mainRef = useRef<HTMLDivElement>(null);
 
   // handleEnter é chamado pelo botão da OpeningScreen — dentro do evento de clique
