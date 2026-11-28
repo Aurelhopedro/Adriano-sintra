@@ -86,15 +86,16 @@ export default function FinalMessage({ onReplay }: FinalMessageProps) {
         </div>
 
         <h2 className="final-title font-display text-3xl md:text-5xl font-semibold text-[#D4A853] mb-8 leading-tight">
-          Parabéns Pela Conquista,{'\n'}Adriano Sintra
+          Obrigado por Tudo
         </h2>
 
         <p className="final-message font-accent text-base md:text-lg text-[#F5F0E8] leading-relaxed mb-10"
           style={{ lineHeight: 1.9 }}>
-          Adriano, ao chegar ao fim desta experiência, sinto-me cheio de orgulho por ti. És a prova
-          viva de que dedicação e esforço valem a pena. Esta conquista é o resultado de noites sem
-          dormir, dúvidas superadas e uma vontade inabalável de vencer.
-          Que este momento seja apenas o início de tudo o que ainda vais alcançar.
+          Chegar até aqui não teria sido possível sem vocês. Cada palavra de encorajamento,
+          cada gesto de apoio e cada momento partilhado tornaram esta conquista muito mais
+          significativa. Carrego a gratidão no coração e a certeza de que o melhor ainda está
+          por vir — e que não percorrerei o caminho sozinho.
+          Do fundo da alma: obrigado.
         </p>
 
         <button
@@ -102,11 +103,11 @@ export default function FinalMessage({ onReplay }: FinalMessageProps) {
           className="final-button mt-12 px-8 py-3 rounded-full font-body font-medium text-sm transition-all duration-300 hover:scale-105 inline-flex items-center gap-2 border border-[#D4A853] text-[#D4A853] hover:bg-[rgba(212,168,83,0.1)]"
         >
           <RotateCcw className="w-4 h-4" />
-          Reviver a Experiencia
+          Reviver a Experiência
         </button>
 
         <p className="mt-16 text-xs font-body text-[#8A8498]">
-          Feito com muito orgulho para Adriano Sintra
+          Adriano Sintra — com gratidão
         </p>
       </div>
     </section>
