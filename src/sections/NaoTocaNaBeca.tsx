@@ -4,8 +4,8 @@ import { galeriaEstrelas } from '@/data/media';
 import { useBackgroundMusic } from '@/context/BackgroundMusicContext';
 
 const SEGUNDOS_POR_FOTO = 7;
-// URL simples via rewrite do Vercel
-const MUSICA_SRC = '/assets/music/beca.mp3';
+// URL encoding igual ao repo Gabriela que funciona
+const MUSICA_SRC = '/assets/music/N%C3%83O_TOCA_NA_BECA_-_Adjacente_Work_%C3%A9_Work(256k).mp3';
 
 const TRANSICOES = [
   { nome: 'photo-zoom-in', brilho: true },
