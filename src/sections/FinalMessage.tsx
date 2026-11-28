@@ -54,18 +54,15 @@ export default function FinalMessage({ onReplay }: FinalMessageProps) {
       className="w-full min-h-screen relative flex items-center justify-center px-6 py-24"
       style={{ background: '#0A0A0F' }}
     >
-      <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
-        <img
-          src="/assets/final-bg.jpg"
-          alt=""
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'contain',
-            opacity: 0.4,
-          }}
-        />
-      </div>
+      <div
+        className="absolute inset-0 bg-no-repeat"
+        style={{
+          backgroundImage: 'url(/assets/final-bg.jpg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'top center',
+          opacity: 0.6,
+        }}
+      />
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full pointer-events-none"
         style={{
