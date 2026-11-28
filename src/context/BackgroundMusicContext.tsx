@@ -1,20 +1,11 @@
 import { createContext, useContext, useRef, useState, useCallback, useEffect } from 'react';
 import type { ReactNode } from 'react';
 
-// ATENÇÃO: Os nomes dos ficheiros aqui têm de ser EXATAMENTE iguais aos do repositório.
-// O browser faz o encoding automaticamente — não usar %XX manualmente.
+// Músicas de fundo — NÃO aparecem na playlist visível da app
 const PLAYLIST = [
   {
     src: '/assets/music/música de fundo (1).mp3',
     title: 'Música de Fundo',
-  },
-  {
-    src: '/assets/music/NÃO_TOCA_NA_BECA_-_Adjacente_Work_é_Work(256k).mp3',
-    title: 'Não Toca na Beca',
-  },
-  {
-    src: '/assets/music/To_Ir_Mbora_-_Otawaza_Ft_Gumastó(256k).mp3',
-    title: 'Tô Ir Mbora — Otawaza Ft Gumastó',
   },
   {
     src: '/assets/music/A Tua Assinatura.mp3',
