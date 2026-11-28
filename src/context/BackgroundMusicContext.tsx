@@ -4,8 +4,8 @@ import type { ReactNode } from 'react';
 interface BackgroundMusicContextType {
   isPlaying: boolean;
   toggle: () => void;
-  pause: () => void;   // chamado por playlist/vídeo quando começam a tocar
-  resume: () => void;  // chamado por playlist/vídeo quando param
+  pause: () => void;
+  resume: () => void;
 }
 
 const BackgroundMusicContext = createContext<BackgroundMusicContextType | null>(null);
@@ -13,26 +13,29 @@ const BackgroundMusicContext = createContext<BackgroundMusicContextType | null>(
 export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  // Controla se o utilizador quer que a música toque (intenção)
   const userWantsPlay = useRef(false);
-  // Quantas fontes externas estão a pedir pausa
   const pauseCount = useRef(0);
 
   const getAudio = useCallback(() => {
     if (!audioRef.current) {
-      audioRef.current = new Audio('/assets/music/m%C3%BAsica%20de%20fundo.mp3');
-      audioRef.current.loop = true;
-      audioRef.current.volume = 0.2;
+      const audio = new Audio();
+      // Usa o ficheiro real que existe no repositório
+      audio.src = '/assets/music/m%C3%BAsica%20de%20fundo.mp3';
+      audio.loop = true;
+      audio.volume = 0.3;
+      audio.preload = 'auto';
+      audioRef.current = audio;
     }
     return audioRef.current;
   }, []);
 
-  // Toca efectivamente se o utilizador quer E nenhuma fonte pediu pausa
   const applyState = useCallback(() => {
     const audio = getAudio();
     if (userWantsPlay.current && pauseCount.current === 0) {
-      audio.play().catch(() => {});
-      setIsPlaying(true);
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+      }
     } else {
       audio.pause();
       setIsPlaying(false);
@@ -44,19 +47,16 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
     applyState();
   }, [applyState]);
 
-  // Chamado quando playlist ou vídeo começam a tocar
   const pause = useCallback(() => {
     pauseCount.current += 1;
     applyState();
   }, [applyState]);
 
-  // Chamado quando playlist ou vídeo param/terminam
   const resume = useCallback(() => {
     pauseCount.current = Math.max(0, pauseCount.current - 1);
     applyState();
   }, [applyState]);
 
-  // Iniciar com intenção de tocar assim que o utilizador interagir
   const startOnFirstInteraction = useCallback(() => {
     if (!userWantsPlay.current) {
       userWantsPlay.current = true;
@@ -65,13 +65,12 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
   }, [applyState]);
 
   useEffect(() => {
-    // Expõe função global para o Home.tsx chamar no onEnter
     (window as any).__startBgMusic = startOnFirstInteraction;
     return () => { delete (window as any).__startBgMusic; };
   }, [startOnFirstInteraction]);
 
   return (
-    <BackgroundMusicContext.Provider value={{ isPlaying, toggle, pause, resume }}>
+    <BackgroundMusicContext.Provider value={{ isPlaying, toggle, resume, pause }}>
       {children}
     </BackgroundMusicContext.Provider>
   );
