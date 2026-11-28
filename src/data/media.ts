@@ -1,6 +1,6 @@
 // ============================================================
 // FICHEIROS DE MÚSICA E VÍDEO
-// Apenas ficheiros que existem no repositório (nomes reais, sem encoding)
+// URLs simples via rewrite do Vercel — sem caracteres especiais
 // ============================================================
 
 export const musicas = [
@@ -9,14 +9,14 @@ export const musicas = [
     titulo: 'Música de Fundo',
     artista: 'Especial',
     duracao: '',
-    src: '/assets/music/música de fundo.mp3',
+    src: '/assets/music/fundo.mp3',
   },
   {
     id: 2,
     titulo: 'Não Toca na Beca',
     artista: 'Adjacente - Work é Work',
     duracao: '',
-    src: '/assets/music/NÃO_TOCA_NA_BECA_-_Adjacente_Work_é_Work(256k).mp3',
+    src: '/assets/music/beca.mp3',
   },
 ];
 
