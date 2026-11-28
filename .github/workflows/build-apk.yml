@@ -74,7 +74,7 @@ jobs:
         run: |
           STRINGS_FILE="android/app/src/main/res/values/strings.xml"
           if [ -f "$STRINGS_FILE" ]; then
-            sed -i 's|<string name="app_name">.*</string>|<string name="app_name">Isilda Januário</string>|' "$STRINGS_FILE"
+            sed -i 's|<string name="app_name">.*</string>|<string name="app_name">Adriano Sintra</string>|' "$STRINGS_FILE"
           fi
 
       - name: Gerar ícones DEPOIS do sync (para não serem apagados)
@@ -120,11 +120,11 @@ jobs:
 
       - name: Renomear APK para nome final
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk "Isilda Januario.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "Adriano Sintra.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: ADRIANO SINTRA
-          path: "Isilda Januario.apk"
+          name: Adriano Sintra
+          path: "Adriano Sintra.apk"
           retention-days: 7
