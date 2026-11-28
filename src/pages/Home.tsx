@@ -5,13 +5,13 @@ import MainLetter from '@/sections/MainLetter';
 import MemoryGallery from '@/sections/MemoryGallery';
 import Timeline from '@/sections/Timeline';
 // import MiniGame from '@/sections/MiniGame';
-import MemoryTree from '@/sections/MemoryTree';
+// import MemoryTree from '@/sections/MemoryTree';
 import MemoryGarden from '@/sections/MemoryGarden';
 import SpecialPlaylist from '@/sections/SpecialPlaylist';
 // import SurpriseVideo from '@/sections/SurpriseVideo';
 import TimeCounter from '@/sections/TimeCounter';
 import StarrySky from '@/sections/StarrySky';
-import NaoTocaNaBeca from '@/sections/NaoTocaNaBeca';
+// import NaoTocaNaBeca from '@/sections/NaoTocaNaBeca';
 // import ConfettiCelebration from '@/sections/ConfettiCelebration';
 import FinalMessage from '@/sections/FinalMessage';
 import ParticleBackground from '@/components/ParticleBackground';
@@ -62,13 +62,13 @@ export default function Home() {
             <MemoryGallery />
             <Timeline />
             {/* MiniGame desativado */}
-            <MemoryTree />
+            {/* MemoryTree desativado */}
             <MemoryGarden />
             <SpecialPlaylist />
             {/* SurpriseVideo desativado */}
             <TimeCounter />
             <StarrySky />
-            <NaoTocaNaBeca />
+            {/* NaoTocaNaBeca desativado */}
             {/* ConfettiCelebration desativado */}
             <FinalMessage onReplay={handleReplay} />
           </main>
