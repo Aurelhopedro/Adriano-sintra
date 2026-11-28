@@ -4,8 +4,8 @@ import { galeriaEstrelas } from '@/data/media';
 import { useBackgroundMusic } from '@/context/BackgroundMusicContext';
 
 const SEGUNDOS_POR_FOTO = 7;
-// Nome real do ficheiro no repositório
-const MUSICA_SRC = '/assets/music/N%C3%83O_TOCA_NA_BECA_-_Adjacente_Work_%C3%A9_Work(256k).mp3';
+// Constrói o URL codificando apenas o nome do ficheiro
+const MUSICA_SRC = '/assets/music/' + encodeURIComponent('NÃO_TOCA_NA_BECA_-_Adjacente_Work_é_Work(256k).mp3');
 
 const TRANSICOES = [
   { nome: 'photo-zoom-in', brilho: true },
@@ -25,10 +25,10 @@ export default function NaoTocaNaBeca() {
 
   // Pré-carrega o áudio ao montar
   useEffect(() => {
-    const audio = new Audio();
-    audio.src = MUSICA_SRC;
+    const audio = new Audio(MUSICA_SRC);
     audio.loop = true;
     audio.preload = 'auto';
+    audio.load();
     audioRef.current = audio;
     return () => {
       audio.pause();
@@ -58,10 +58,7 @@ export default function NaoTocaNaBeca() {
     if (!audio) return;
     if (isOpen) {
       audio.currentTime = 0;
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {});
-      }
+      audio.play().catch(() => {});
     } else {
       audio.pause();
       audio.currentTime = 0;
