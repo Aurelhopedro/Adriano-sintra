@@ -10,21 +10,36 @@ interface BackgroundMusicContextType {
 
 const BackgroundMusicContext = createContext<BackgroundMusicContextType | null>(null);
 
-// URL limpo via rewrite do Vercel
-const BG_MUSIC_URL = '/assets/music/bg.mp3';
+// Ficheiros de música disponíveis no repositório
+const PLAYLIST = [
+  '/assets/music/m%C3%BAsica%20de%20fundo.mp3',
+  '/assets/music/N%C3%83O_TOCA_NA_BECA_-_Adjacente_Work_%C3%A9_Work(256k).mp3',
+];
 
 export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const userWantsPlay = useRef(false);
   const pauseCount = useRef(0);
+  const currentIndex = useRef(0);
 
   const getAudio = useCallback(() => {
     if (!audioRef.current) {
-      const audio = new Audio(BG_MUSIC_URL);
-      audio.loop = true;
+      const audio = new Audio(PLAYLIST[currentIndex.current]);
+      audio.loop = false;
       audio.volume = 0.35;
       audio.preload = 'auto';
+
+      // Avança para a próxima música quando acabar
+      audio.addEventListener('ended', () => {
+        currentIndex.current = (currentIndex.current + 1) % PLAYLIST.length;
+        audio.src = PLAYLIST[currentIndex.current];
+        audio.load();
+        if (userWantsPlay.current && pauseCount.current === 0) {
+          audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+        }
+      });
+
       audioRef.current = audio;
     }
     return audioRef.current;
