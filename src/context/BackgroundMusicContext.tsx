@@ -16,6 +16,14 @@ const PLAYLIST = [
     src: '/assets/music/To_Ir_Mbora_-_Otawaza_Ft_Gumastó(256k).mp3',
     title: 'Tô Ir Mbora — Otawaza Ft Gumastó',
   },
+  {
+    src: '/assets/music/A Tua Assinatura.mp3',
+    title: 'A Tua Assinatura',
+  },
+  {
+    src: '/assets/music/A Tua Assinatura (1).mp3',
+    title: 'A Tua Assinatura (versão 2)',
+  },
 ];
 
 interface BackgroundMusicContextType {
