@@ -2,5 +2,15 @@
   "buildCommand": "npm run build",
   "installCommand": "npm install",
   "outputDirectory": "dist",
-  "framework": "vite"
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/assets/music/bg.mp3",
+      "destination": "/assets/music/m%C3%BAsica%20de%20fundo.mp3"
+    },
+    {
+      "source": "/assets/music/beca.mp3",
+      "destination": "/assets/music/N%C3%83O_TOCA_NA_BECA_-_Adjacente_Work_%C3%A9_Work(256k).mp3"
+    }
+  ]
 }
