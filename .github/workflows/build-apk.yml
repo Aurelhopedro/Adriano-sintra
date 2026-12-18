@@ -70,12 +70,24 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Corrigir nome da app no strings.xml
+      - name: Corrigir nome da app (strings.xml e AndroidManifest)
         run: |
           STRINGS_FILE="android/app/src/main/res/values/strings.xml"
+          MANIFEST_FILE="android/app/src/main/AndroidManifest.xml"
+
           if [ -f "$STRINGS_FILE" ]; then
             sed -i 's|<string name="app_name">.*</string>|<string name="app_name">Adriano Sintra</string>|' "$STRINGS_FILE"
+            sed -i 's|<string name="title_activity_main">.*</string>|<string name="title_activity_main">Adriano Sintra</string>|' "$STRINGS_FILE"
           fi
+
+          if [ -f "$MANIFEST_FILE" ]; then
+            sed -i 's|android:label="[^"]*"|android:label="Adriano Sintra"|g' "$MANIFEST_FILE"
+          fi
+
+          echo "📝 strings.xml final:"
+          cat "$STRINGS_FILE"
+          echo "📝 Labels no AndroidManifest:"
+          grep -n "android:label" "$MANIFEST_FILE" || true
 
       - name: Gerar ícones DEPOIS do sync (para não serem apagados)
         run: |
