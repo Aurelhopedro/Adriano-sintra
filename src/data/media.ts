@@ -45,6 +45,12 @@ export const videos = [
     src: '/assets/Videos/VID-20260505-WA0015.mp4',
     thumbnail: '/assets/video-thumbnail.jpg',
   },
+  {
+    id: 5,
+    titulo: 'Vídeo Surpresa 3',
+    src: '/assets/Videos/video.mp4',
+    thumbnail: '/assets/video-thumbnail.jpg',
+  },
 ];
 
 // ============================================================
