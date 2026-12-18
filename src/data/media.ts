@@ -20,34 +20,11 @@ export const musicas = [
   },
 ];
 
+// Só vídeos que existem de facto em public/assets/Videos
 export const videos = [
   {
     id: 1,
-    titulo: 'Carta Para o Adriano',
-    src: '/assets/Videos/Carta_para_Isilda.mp4',
-    thumbnail: '/assets/video-thumbnail.jpg',
-  },
-  {
-    id: 2,
-    titulo: 'Momento Especial',
-    src: '/assets/Videos/VID-20260228-WA0020.mp4',
-    thumbnail: '/assets/video-thumbnail.jpg',
-  },
-  {
-    id: 3,
-    titulo: 'Vídeo Surpresa 1',
-    src: '/assets/Videos/VID-20260505-WA0014.mp4',
-    thumbnail: '/assets/video-thumbnail.jpg',
-  },
-  {
-    id: 4,
-    titulo: 'Vídeo Surpresa 2',
-    src: '/assets/Videos/VID-20260505-WA0015.mp4',
-    thumbnail: '/assets/video-thumbnail.jpg',
-  },
-  {
-    id: 5,
-    titulo: 'Vídeo Surpresa 3',
+    titulo: 'Vídeo Surpresa',
     src: '/assets/Videos/video.mp4',
     thumbnail: '/assets/video-thumbnail.jpg',
   },
