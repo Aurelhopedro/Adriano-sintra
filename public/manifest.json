@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Gabriela Marques",
-  "short_name": "Gabriela",
+  "name": "Adriano Sintra",
+  "short_name": "Adriano Sintra",
   "version": "1.0.0",
-  "description": "Um presente especial para a Gabriela — memórias, música e amor.",
+  "description": "Um presente especial para o Adriano Sintra — memórias, música e amor.",
   "action": {
     "default_popup": "index.html",
     "default_icon": {
