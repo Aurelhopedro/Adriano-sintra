@@ -1,0 +1,40 @@
+name: Baixar vídeo do Google Drive
+
+on:
+  workflow_dispatch:
+    inputs:
+      file_id:
+        description: "ID do ficheiro no Google Drive"
+        required: true
+        default: "1-U8h40jukYMm0RvMsrfO15AffvKDWJUb"
+      nome:
+        description: "Nome do vídeo a guardar (com extensão)"
+        required: true
+        default: "video.mp4"
+
+permissions:
+  contents: write
+
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar gdown
+        run: pip install gdown
+
+      - name: Baixar vídeo
+        run: |
+          mkdir -p public/assets/Videos
+          gdown "https://drive.google.com/uc?id=${{ inputs.file_id }}" -O "public/assets/Videos/${{ inputs.nome }}"
+          ls -lh public/assets/Videos
+
+      - name: Commit e push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/Videos
+          git commit -m "Adicionar vídeo ${{ inputs.nome }}" || echo "Nada para commitar"
+          git push
