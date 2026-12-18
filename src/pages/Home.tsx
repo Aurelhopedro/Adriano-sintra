@@ -8,6 +8,7 @@ import SpecialPlaylist from '@/sections/SpecialPlaylist';
 import TimeCounter from '@/sections/TimeCounter';
 import StarrySky from '@/sections/StarrySky';
 import NaoTocaNaBeca from '@/sections/NaoTocaNaBeca';
+import SurpriseVideo from '@/sections/SurpriseVideo';
 import FinalMessage from '@/sections/FinalMessage';
 import ParticleBackground from '@/components/ParticleBackground';
 import AudioController from '@/components/AudioController';
@@ -59,6 +60,7 @@ export default function Home() {
             <TimeCounter />
             <StarrySky />
             <NaoTocaNaBeca />
+            <SurpriseVideo />
             <FinalMessage onReplay={handleReplay} />
           </main>
 
